@@ -209,16 +209,22 @@ a:hover {
 }
 
 .intro {
+  --intro-bottom: clamp(3.5rem, 7vw, 5rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
-  gap: 3rem clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+  gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem);
   align-items: end;
-  padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(4rem, 9vw, 6.5rem) var(--intro-bottom);
+}
+
+.intro-photo {
+  width: 100%;
+  margin-bottom: calc(-1 * var(--intro-bottom));
 }
 
 .intro h1 {
   font-family: var(--display);
-  font-size: clamp(3.25rem, 8.5vw, 6.5rem);
+  font-size: clamp(3.25rem, 7.5vw, 6rem);
   line-height: 1;
   letter-spacing: -0.01em;
 }
@@ -271,12 +277,13 @@ a:hover {
 }
 
 .facts {
-  border-top: 1px solid var(--on-brand);
-}
-
-.facts div {
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--on-brand-rule);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
+  max-width: 38rem;
+  margin-top: 3.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--on-brand-rule);
 }
 
 .facts dt {
@@ -727,6 +734,10 @@ a:hover {
   .section {
     grid-template-columns: 1fr;
   }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 760px) {
@@ -762,6 +773,17 @@ a:hover {
   .intro {
     grid-template-columns: 1fr;
     align-items: start;
+  }
+
+  .intro-photo {
+    order: -1;
+    max-width: 11rem;
+    margin-bottom: 0;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    margin-top: 2.5rem;
   }
 
   .intro-lead {
