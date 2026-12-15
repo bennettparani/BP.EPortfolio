@@ -21,6 +21,7 @@
   <link rel="preload" href="assets/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -53,8 +54,10 @@
         <p class="intro-lead">Accounting and finance professional in Orlando, focused on audit, financial analysis, and due diligence.</p>
         <p class="intro-links">
           <a class="button button-solid" href="mailto:bennettparani@gmail.com">Email me</a>
+          <button class="button button-line" type="button" data-copy="bennettparani@gmail.com" hidden>Copy email</button>
           <a class="button button-line" href="https://www.linkedin.com/in/bennettparani" rel="noopener">LinkedIn</a>
         </p>
+        <p class="visually-hidden" id="copy-status" role="status"></p>
 
         <dl class="facts">
           <div>
